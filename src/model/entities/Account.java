@@ -11,11 +11,11 @@ public class Account {
     
     public Account() {}
 
-    public Account(Integer id, String owner, Double balance, Agency acency) {
+    public Account(Integer id, String owner, Double balance, Agency agency) {
         this.id = id;
         this.owner = owner;
         this.balance = balance;
-        this.agency = acency;
+        this.agency = agency;
     }
 
     public Integer getId() {
