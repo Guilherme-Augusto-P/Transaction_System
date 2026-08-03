@@ -13,14 +13,14 @@ public class Program {
 
         AccountDao accountDao = DaoFactory.createAccountDao();
 
-        System.out.println("==== Teste Insert ====");
+        System.out.println("==== Test Insert ====");
 
-        Agency agency = new Agency(1, null);
-        Account newAccount = new Account(null, "Sherry Birkin", 7000.00, agency);
+        Agency agency = new Agency(2, null);
+        Account newAccount = new Account(null, "Chris Redfield", 20000.00, agency);
         
         //accountDao.insert(newAccount);
 
-        System.out.println("Inserido com sucesso! novo ID: " + newAccount.getId());
+        System.out.println("Insert with Success! new ID: " + newAccount.getId());
 
         System.out.println("=== Teste FindById ====");
 
@@ -35,5 +35,21 @@ public class Program {
         for (Account obj : list) {
             System.out.println(obj);
         }
+
+        System.out.println("==== Teste TranferMoney ====");
+
+        System.out.println("===Before===");
+        Account acc1 = accountDao.findById(1);
+        Account acc2 = accountDao.findById(3);
+        System.out.println(acc1);
+        System.out.println(acc2);
+
+        accountDao.transferMoney(acc1.getId(), acc2.getId(), 2000.00);
+
+        System.out.println("===After===");
+        acc1 = accountDao.findById(1);
+        acc2 = accountDao.findById(3);
+        System.out.println(acc1);
+        System.out.println(acc2);
     }
 }

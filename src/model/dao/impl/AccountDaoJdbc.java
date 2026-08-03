@@ -167,5 +167,48 @@ public class AccountDaoJdbc implements AccountDao{
     @Override
     public void transferMoney(Integer sourceAccountId, Integer targetAccountId, Double amount) {
 
+        PreparedStatement stSaque = null;
+        PreparedStatement stDeposito = null;
+
+        try {
+            conn.setAutoCommit(false);
+
+            stSaque = conn.prepareStatement(
+                "UPDATE account SET " + 
+                "Balance = Balance - ? WHERE Id = ? "
+            );            
+
+            stSaque.setDouble(1, amount);
+            stSaque.setInt(2, sourceAccountId);
+
+            stSaque.executeUpdate();
+
+            stDeposito = conn.prepareStatement(
+                "UPDATE account SET " + 
+                "Balance = Balance + ? WHERE Id = ? "
+            );
+
+            stDeposito.setDouble(1, amount);
+            stDeposito.setInt(2, targetAccountId);
+
+            stDeposito.executeUpdate();
+
+            conn.commit();
+
+        }
+        catch (SQLException e) {
+            try {
+                conn.rollback();
+            } catch (Exception rollback) {
+                rollback.getMessage();
+                System.out.println(rollback);
+            }
+
+            throw new DbException(e.getMessage());
+        }
+        finally {
+            DB.closeStatement(stDeposito);
+            DB.closeStatement(stSaque);
+        }
     }
 }
