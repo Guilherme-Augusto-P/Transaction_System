@@ -2,7 +2,7 @@
   <a href="#english">Read This in English</a> • <a href="#portugues">Leia em Português</a>
 </p>
 
-<h1 id="english">🇺🇸 Banking Transaction System (DAO Pattern)</h1>
+<h1 id="english">Banking Transaction System (DAO Pattern)</h1>
 
 This is a back-end project developed in pure Java, focused on data persistence in a relational database using the **DAO (Data Access Object)** architectural pattern.
 
@@ -26,7 +26,7 @@ The system simulates the operations of a financial institution, allowing full ma
 <hr>
 <br>
 
-<h1 id="portugues">🇧🇷 Sistema de Transações Bancárias (Padrão DAO)</h1>
+<h1 id="portugues">Sistema de Transações Bancárias (Padrão DAO)</h1>
 
 Este é um projeto back-end desenvolvido em Java puro focado na persistência de dados em um banco de dados relacional utilizando o padrão arquitetural **DAO (Data Access Object)**.
 
