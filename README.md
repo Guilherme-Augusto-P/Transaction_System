@@ -1,5 +1,5 @@
 <p align="right">
-  <a href="#english">English</a> • <a href="#portugues">Português</a>
+  <a href="#english">Read This in English</a> • <a href="#portugues">Leia em Português</a>
 </p>
 
 <h1 id="english">🇺🇸 Banking Transaction System (DAO Pattern)</h1>
