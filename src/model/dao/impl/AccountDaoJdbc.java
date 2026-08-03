@@ -63,7 +63,47 @@ public class AccountDaoJdbc implements AccountDao{
 
     @Override
     public Account findById(Integer id) {
-        return null;
+
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try {
+            st = conn.prepareStatement(
+                "SELECT account.*, agency.Name as AgencyName " +
+                "FROM account INNER JOIN agency " + 
+                "ON account.AgencyId = agency.Id " +
+                "WHERE account.id = ? "
+            );
+
+            st.setInt(1, id);
+
+            rs = st.executeQuery();
+
+            if (rs.next()) {
+
+                Agency agen = new Agency();
+                agen.setId(rs.getInt("Id"));
+                agen.setName(rs.getString("AgencyName"));
+
+                Account acc = new Account();
+                acc.setId(rs.getInt("Id"));
+                acc.setOwner(rs.getString("Owner"));
+                acc.setBalance(rs.getDouble("Balance"));
+                acc.setAgency(agen);
+
+                return acc;
+            }
+
+            return null;
+        } 
+        catch (SQLException e) {
+            throw new DbException(e.getMessage());
+        }
+        finally {
+            DB.closeStatement(st);
+            DB.closeResultSet(rs);
+        }
+
     }
 
     @Override
