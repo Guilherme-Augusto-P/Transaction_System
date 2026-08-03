@@ -5,7 +5,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import model.dao.AccountDao;
 import model.db.DB;
@@ -108,7 +111,57 @@ public class AccountDaoJdbc implements AccountDao{
 
     @Override
     public List<Account> findByAgency(Agency agency) {
-        return null;
+
+        PreparedStatement st = null;
+        ResultSet rs = null;
+        List<Account> list = new ArrayList<>();
+        Map<Integer, Agency> map = new HashMap<>();
+
+        try {
+
+            st = conn.prepareStatement(
+                "SELECT account.*, agency.Name as AgencyName " +
+                "FROM account INNER JOIN agency " +
+                "ON account.AgencyId = agency.Id " +
+                "WHERE agency.Id = ? " + 
+                "ORDER BY account.Owner "
+            );
+
+            st.setInt(1, agency.getId());
+            rs = st.executeQuery();
+
+            while(rs.next()) {
+
+                Agency agen = map.get(rs.getInt("AgencyId"));
+                if (agen == null) {
+
+                    agen = new Agency();
+                    agen.setId(rs.getInt("AgencyId"));
+                    agen.setName(rs.getString("AgencyName"));
+
+                    map.put(rs.getInt("AgencyId"), agen);
+                }
+
+                Account acc = new Account();
+                acc.setId(rs.getInt("Id"));
+                acc.setOwner(rs.getString("Owner"));
+                acc.setBalance(rs.getDouble("Balance"));
+                acc.setAgency(agen);
+
+                list.add(acc);
+            }
+
+            
+        }
+        catch(SQLException e) {
+            throw new DbException(e.getMessage());
+        }
+        finally {
+            DB.closeStatement(st);
+            DB.closeResultSet(rs);
+        }
+
+        return list;
     }
 
     @Override

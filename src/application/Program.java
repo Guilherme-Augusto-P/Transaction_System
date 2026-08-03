@@ -1,5 +1,7 @@
 package application;
 
+import java.util.List;
+
 import model.dao.AccountDao;
 import model.dao.impl.DaoFactory;
 import model.entities.Account;
@@ -24,5 +26,14 @@ public class Program {
 
         Account acc = accountDao.findById(5);
         System.out.println(acc);
+
+        System.out.println("==== Teste FindByAgency ====");
+
+        Agency agen = new Agency(1, null);
+        List<Account> list = accountDao.findByAgency(agen);
+
+        for (Account obj : list) {
+            System.out.println(obj);
+        }
     }
 }
